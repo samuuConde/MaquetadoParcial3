@@ -4,8 +4,6 @@ export const permisos = {
     usuarios: ['admin'],
     usuario: ['admin'],
     'usuario-form': ['admin'],
-    depositos: ['admin', 'tecnico'],
-    deposito: ['admin', 'tecnico'],
     'deposito-form': ['admin', 'tecnico'],
     tecnicos: ['admin'],
     ciudadanos: ['admin'],
@@ -13,7 +11,17 @@ export const permisos = {
     notificaciones: ['admin', 'tecnico'],
 }
 
+// Qué rol puede hacer cada acción (los botones se ocultan; la API también lo valida)
+export const acciones = {
+    editar: ['admin', 'tecnico'],
+    eliminar: ['admin'],
+}
+
 export function puedeEntrar(pagina, rol) {
     const roles = permisos[pagina]
     return !roles || roles.includes(rol)
+}
+
+export function puedeHacer(accion, rol) {
+    return acciones[accion]?.includes(rol) ?? false
 }

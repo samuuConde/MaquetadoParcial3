@@ -30,7 +30,9 @@ async function request(method, ruta, datos) {
     const contenido = await respuesta.json().catch(() => null)
 
     if (!respuesta.ok) {
-        throw new Error(contenido?.message ?? `Error ${respuesta.status}`)
+        const error = new Error(contenido?.message ?? `Error ${respuesta.status}`)
+        error.status = respuesta.status
+        throw error
     }
     return contenido
 }
