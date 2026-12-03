@@ -1,6 +1,6 @@
 import './paginas.js'
-import { obtenerCategorias, obtenerReportes } from './datos.js'
-import { accionesFila, enlace, etiquetaEstado, llenarTabla } from './utilidades.js'
+import { eliminarReporte, obtenerCategorias, obtenerReportes } from './datos.js'
+import { accionesFila, botonEliminar, enlace, etiquetaEstado, llenarTabla } from './utilidades.js'
 
 const mensaje = document.getElementById('mensaje-reportes')
 
@@ -16,7 +16,14 @@ async function cargar() {
             reporte.nivel_prioridad,
             etiquetaEstado(reporte.estado),
             reporte.fecha_reporte,
-            accionesFila('reporte.html?id=' + reporte.id, 'reporte-form.html?id=' + reporte.id),
+            accionesFila(
+                'reporte.html?id=' + reporte.id,
+                'reporte-form.html?id=' + reporte.id,
+                botonEliminar(`¿Eliminar el reporte "${reporte.titulo}"?`, async () => {
+                    await eliminarReporte(reporte.id)
+                    await cargar()
+                }),
+            ),
         ]),
         7,
     )
@@ -38,5 +45,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar los reportes:', error)
-    mensaje.textContent = 'No se pudieron cargar los reportes.'
+    mensaje.textContent = error.message
 })
