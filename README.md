@@ -23,6 +23,8 @@ La API está en un plan gratuito: si lleva un rato sin usarse, la primera petici
 
 Todos con la contraseña `123456`.
 
+| Rol | Correo |
+|---|---|
 | Administrador | samuel.admin@aguaalerta.com |
 | Técnico | samuel.tecnico@aguaalerta.com |
 | Ciudadano | ciudadano@aguaalerta.com |
