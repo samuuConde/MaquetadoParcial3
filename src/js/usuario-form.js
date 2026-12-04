@@ -20,7 +20,7 @@ function validar() {
         errores.nombre_usuario = 'Escribe al menos 3 caracteres.'
     }
 
-        if (valor('correo') === '' || !document.getElementById('correo').checkValidity()) {
+    if (valor('correo') === '' || !document.getElementById('correo').checkValidity()) {
         errores.correo = 'Escribe un correo válido.'
     }
 
@@ -73,4 +73,30 @@ function datosDelFormulario() {
     // Al editar, si la contraseña va vacía no se cambia
     if (valor('contrasena') !== '') datos.contrasena = valor('contrasena')
     return datos
+}
+
+formulario.addEventListener('submit', async (evento) => {
+    evento.preventDefault()
+    mensajeForm.textContent = ''
+
+    if (!validar()) return
+
+    try {
+        const datos = datosDelFormulario()
+        if (esEdicion) await actualizarUsuario(Number(idParam), datos)
+        else await crearUsuario(datos)
+        mensajeForm.textContent = 'Usuario guardado correctamente.'
+        setTimeout(() => {
+            window.location.href = 'usuarios.html'
+        }, 1000)
+    } catch (error) {
+        mensajeForm.textContent = error.message
+    }
+})
+
+try {
+    if (esEdicion) await cargarEdicion()
+} catch (error) {
+    console.error('Error al cargar el usuario:', error)
+    mensajeForm.textContent = error.message
 }
