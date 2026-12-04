@@ -31,5 +31,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar las notificaciones:', error)
-    mensaje.textContent = 'No se pudieron cargar las notificaciones.'
+    mensaje.textContent = error.message
 })

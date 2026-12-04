@@ -58,5 +58,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar los técnicos:', error)
-    mensaje.textContent = 'No se pudieron cargar los técnicos.'
+    mensaje.textContent = error.message
 })

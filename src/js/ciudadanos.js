@@ -55,5 +55,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar los ciudadanos:', error)
-    mensaje.textContent = 'No se pudieron cargar los ciudadanos.'
+    mensaje.textContent = error.message
 })
