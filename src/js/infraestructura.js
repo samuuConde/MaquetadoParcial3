@@ -42,5 +42,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar la infraestructura:', error)
-    mensaje.textContent = 'No se pudo cargar la infraestructura.'
+    mensaje.textContent = error.message
 })

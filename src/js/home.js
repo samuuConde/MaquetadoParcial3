@@ -57,5 +57,5 @@ cargarSaludo().catch((error) => {
 
 cargarResumen().catch((error) => {
     console.error('Error al cargar el resumen:', error)
-    mensaje.textContent = 'No se pudo cargar el resumen.'
+    mensaje.textContent = error.message
 })
