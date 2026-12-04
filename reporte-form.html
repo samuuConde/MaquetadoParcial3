@@ -24,23 +24,17 @@
             <textarea id="descripcion" name="descripcion" rows="4"></textarea>
             <span class="error" id="error-descripcion"></span>
 
-            <label for="categoria">Categoría</label>
-            <select id="categoria" name="categoria">
+            <label for="id_categoria">Categoría</label>
+            <select id="id_categoria" name="id_categoria">
                 <option value="">Selecciona una categoría</option>
-                <option value="Fuga de agua">Fuga de agua</option>
-                <option value="Tubería dañada">Tubería dañada</option>
-                <option value="Falta de suministro">Falta de suministro</option>
-                <option value="Baja presión">Baja presión</option>
-                <option value="Depósito vacío">Depósito vacío</option>
-                                <option value="Problemas de infraestructura">Problemas de infraestructura</option>
             </select>
-            <span class="error" id="error-categoria"></span>
+            <span class="error" id="error-id_categoria"></span>
 
-            <label for="colonia">Colonia</label>
-            <select id="colonia" name="colonia">
-                <option value="">Selecciona la colonia</option>
+            <label for="id_vivienda">Vivienda afectada</label>
+            <select id="id_vivienda" name="id_vivienda">
+                <option value="">Selecciona la vivienda</option>
             </select>
-            <span class="error" id="error-colonia"></span>
+            <span class="error" id="error-id_vivienda"></span>
 
             <label for="ubicacion">Ubicación</label>
             <input type="text" id="ubicacion" name="ubicacion" />
@@ -59,11 +53,11 @@
             </select>
             <span class="error" id="error-nivel_prioridad"></span>
 
-            <label for="estado">Estado</label>
+            <label for="estado" id="etiqueta-estado">Estado</label>
             <select id="estado" name="estado">
                 <option value="Pendiente">Pendiente</option>
                 <option value="En proceso">En proceso</option>
-               <option value="Resuelto">Resuelto</option>
+                <option value="Resuelto">Resuelto</option>
             </select>
 
             <label for="fotografia">Fotografía de evidencia (opcional)</label>

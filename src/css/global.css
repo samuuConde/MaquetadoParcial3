@@ -354,3 +354,17 @@ h2.seccion {
     background-color: #fee2e2;
     color: #b91c1c;
 }
+
+.btn-eliminar {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #b42318;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+[hidden] {
+    display: none !important;
+}

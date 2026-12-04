@@ -1,4 +1,6 @@
 // Funciones compartidas por las pantallas, para no repetir código.
+import { puedeHacer } from './permisos.js'
+import { obtenerUsuario } from './sesion.js'
 
 export function celda(texto) {
     const td = document.createElement('td')
@@ -91,22 +93,52 @@ export function dinero(cantidad) {
 }
 
 const colores = {
-    ok: ['Activo', 'Disponible', 'Resuelto', 'Terminado', 'Leída', 'Buen estado', 'Reparada'],
-    aviso: ['En proceso', 'Ocupado', 'Mantenimiento', 'Pendiente'],
-    mal: ['Desconectado', 'No leída', 'Inactivo'],
+    ok: ['activo', 'disponible', 'resuelto', 'terminado', 'leida', 'buen estado', 'reparada'],
+    aviso: ['en proceso', 'ocupado', 'mantenimiento', 'pendiente'],
+    mal: ['desconectado', 'no leida', 'inactivo'],
+}
+
+// Para comparar sin importar mayúsculas ni acentos ("No leída" = "no leida")
+export function normalizar(texto) {
+    return String(texto ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
 }
 
 // Estado con color: verde, amarillo o rojo
 export function etiquetaEstado(texto) {
+    const clave = normalizar(texto)
     const span = document.createElement('span')
-    span.className = 'etiqueta ' + (Object.keys(colores).find((tipo) => colores[tipo].includes(texto)) ?? '')
-    span.textContent = texto
+    span.className = 'etiqueta ' + (Object.keys(colores).find((tipo) => colores[tipo].includes(clave)) ?? '')
+    span.textContent = texto ? texto.charAt(0).toUpperCase() + texto.slice(1) : ''
     return span
 }
 
-// Los dos enlaces "Ver" y "Editar" de una fila
-export function accionesFila(hrefVer, hrefEditar) {
+// Botón rojo que pide confirmación antes de borrar. alConfirmar hace la petición y recarga.
+export function botonEliminar(pregunta, alConfirmar) {
+    const boton = document.createElement('button')
+    boton.type = 'button'
+    boton.className = 'btn-eliminar'
+    boton.textContent = 'Eliminar'
+    boton.addEventListener('click', async () => {
+        if (!window.confirm(pregunta)) return
+        try {
+            await alConfirmar()
+        } catch (error) {
+            window.alert(error.message)
+        }
+    })
+    return boton
+}
+
+// Enlaces "Ver", "Editar" y botón "Eliminar" de una fila, según el rol de la sesión.
+// alEliminar es opcional: si no se manda, no hay botón.
+export function accionesFila(hrefVer, hrefEditar, alEliminar) {
+    const rol = obtenerUsuario().role
     const caja = document.createElement('span')
-    caja.append(enlace('Ver', hrefVer), ' ', enlace('Editar', hrefEditar))
+    caja.append(enlace('Ver', hrefVer))
+    if (puedeHacer('editar', rol)) caja.append(' ', enlace('Editar', hrefEditar))
+    if (alEliminar && puedeHacer('eliminar', rol)) caja.append(' ', alEliminar)
     return caja
 }

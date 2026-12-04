@@ -1,5 +1,7 @@
 import './paginas.js'
 import { obtenerReporte } from './datos.js'
+import { puedeHacer } from './permisos.js'
+import { obtenerUsuario } from './sesion.js'
 import { etiquetaEstado, idDeLaDireccion, llenarTabla, ponerTexto } from './utilidades.js'
 
 const mensaje = document.getElementById('mensaje-reporte')
@@ -27,7 +29,9 @@ async function cargar() {
     ponerTexto('foto-reporte', reporte.fotografia ?? '')
     ponerTexto('prioridad-reporte', reporte.nivel_prioridad ?? '')
     ponerTexto('estado-reporte', reporte.estado)
-    document.getElementById('enlace-editar').href = 'reporte-form.html?id=' + reporte.id
+    const enlaceEditar = document.getElementById('enlace-editar')
+    enlaceEditar.href = 'reporte-form.html?id=' + reporte.id
+    enlaceEditar.hidden = !puedeHacer('editar', obtenerUsuario().role)
 
     llenarTabla(
         'body-viviendas',
@@ -62,5 +66,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar el reporte:', error)
-    mensaje.textContent = 'No se pudo cargar la información del reporte.'
+    mensaje.textContent = error.message
 })
