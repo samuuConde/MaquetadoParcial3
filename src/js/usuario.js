@@ -1,6 +1,6 @@
 import './paginas.js'
 
-import { obtenerUsuario } from './datos.js'
+import { obtenerUsuario } from './admin.js'
 
 const mensaje = document.getElementById('mensaje-usuario')
 const detalle = document.getElementById('detalle-usuario')
@@ -31,5 +31,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar el usuario:', error)
-    mensaje.textContent = 'No se pudo cargar la información del usuario.'
+    mensaje.textContent = error.message
 })

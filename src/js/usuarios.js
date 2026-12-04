@@ -1,6 +1,6 @@
 import './paginas.js'
-import { obtenerRoles, obtenerUsuarios } from './datos.js'
-import { accionesFila, etiquetaEstado, llenarTabla } from './utilidades.js'
+import { accionesFila, botonEliminar, eliminarUsuario, obtenerRoles, obtenerUsuarios } from './admin.js'
+import { etiquetaEstado, llenarTabla } from './utilidades.js'
 
 const mensaje = document.getElementById('mensaje-usuarios')
 
@@ -16,7 +16,14 @@ async function cargar() {
             usuario.telefono,
             usuario.rol,
             etiquetaEstado(usuario.estado),
-            accionesFila(`usuario.html?id=${usuario.id}`, `usuario-form.html?id=${usuario.id}`),
+            accionesFila(
+                `usuario.html?id=${usuario.id}`,
+                `usuario-form.html?id=${usuario.id}`,
+                botonEliminar(`¿Eliminar al usuario "${usuario.nombre_usuario}"?`, async () => {
+                    await eliminarUsuario(usuario.id)
+                    await cargar()
+                }),
+            ),
         ]),
         7,
     )
@@ -33,5 +40,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar los usuarios:', error)
-    mensaje.textContent = 'No se pudieron cargar los usuarios.'
+    mensaje.textContent = error.message
 })
