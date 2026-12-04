@@ -1,6 +1,6 @@
 import './paginas.js'
 
-import { obtenerUsuario } from './datos.js'
+import { actualizarUsuario, crearUsuario, obtenerUsuario } from './admin.js'
 
 const idParam = new URLSearchParams(window.location.search).get('id')
 const esEdicion = idParam !== null
@@ -57,27 +57,20 @@ async function cargarEdicion() {
     document.getElementById('correo').value = usuario.correo
     document.getElementById('telefono').value = usuario.telefono
     document.getElementById('rol').value = usuario.rol
-    document.getElementById('estado').value = usuario.estado
+    document.getElementById('estado').value = usuario.estado.toLowerCase()
     document.getElementById('contrasena').placeholder = 'Déjala vacía para no cambiarla'
 }
 
-formulario.addEventListener('submit', (evento) => {
-    evento.preventDefault()
-    mensajeForm.textContent = ''
-
-    if (!validar()) return
-
-    // Maquetado: todavía no se guarda en ningún lado (en el ordinario será la API)
-    mensajeForm.textContent = 'Usuario guardado correctamente.'
-
-    setTimeout(() => {
-        window.location.href = 'usuarios.html'
-    }, 1000)
-})
-
-if (esEdicion) {
-    cargarEdicion().catch(error => {
-        console.error('Error al cargar el usuario:', error)
-        mensajeForm.textContent = 'No se pudo cargar la información del usuario.'
-    })
+// Los nombres de los campos son los que espera la API
+function datosDelFormulario() {
+    const datos = {
+        nombre_usuario: valor('nombre_usuario'),
+        correo: valor('correo'),
+        telefono: valor('telefono').replace(/\s/g, ''),
+        rol: valor('rol'),
+        estado: valor('estado'),
+    }
+    // Al editar, si la contraseña va vacía no se cambia
+    if (valor('contrasena') !== '') datos.contrasena = valor('contrasena')
+    return datos
 }

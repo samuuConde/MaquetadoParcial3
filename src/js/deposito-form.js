@@ -1,5 +1,5 @@
 import './paginas.js'
-import { obtenerColonias, obtenerDeposito } from './datos.js'
+import { actualizarDeposito, crearDeposito, obtenerColonias, obtenerDeposito } from './admin.js'
 
 const idParam = new URLSearchParams(window.location.search).get('id')
 const esEdicion = idParam !== null
@@ -86,17 +86,37 @@ async function cargarEdicion() {
     document.getElementById('estado').value = deposito.estado
 }
 
-formulario.addEventListener('submit', (evento) => {
+// Los nombres de los campos son los que espera la API
+function datosDelFormulario() {
+    return {
+        nombre_deposito: valor('nombre_deposito'),
+        tipo_deposito: valor('tipo_deposito'),
+        colonia: valor('colonia'),
+        ubicacion: valor('ubicacion'),
+        capacidad_litros: Number(valor('capacidad_litros')),
+        nivel_actual_litros: Number(valor('nivel_actual_litros')),
+        fecha_instalacion: valor('fecha_instalacion'),
+        estado: valor('estado'),
+    }
+}
+
+formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault()
     mensajeForm.textContent = ''
 
     if (!validar()) return
 
-    // Maquetado: todavía no se guarda en ningún lado (en el ordinario será la API)
-    mensajeForm.textContent = 'Depósito guardado correctamente.'
-    setTimeout(() => {
-        window.location.href = 'depositos.html'
-    }, 1000)
+    try {
+        const datos = datosDelFormulario()
+        if (esEdicion) await actualizarDeposito(Number(idParam), datos)
+        else await crearDeposito(datos)
+        mensajeForm.textContent = 'Depósito guardado correctamente.'
+        setTimeout(() => {
+            window.location.href = 'depositos.html'
+        }, 1000)
+    } catch (error) {
+        mensajeForm.textContent = error.message
+    }
 })
 
 try {
@@ -105,5 +125,5 @@ try {
     if (esEdicion) await cargarEdicion()
 } catch (error) {
     console.error('Error al cargar el depósito:', error)
-    mensajeForm.textContent = 'No se pudo cargar la información del depósito.'
+    mensajeForm.textContent = error.message
 }

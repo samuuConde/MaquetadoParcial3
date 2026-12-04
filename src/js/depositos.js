@@ -1,8 +1,18 @@
 import './paginas.js'
-import { obtenerDepositos, obtenerFuentes } from './datos.js'
-import { accionesFila, etiquetaEstado, litros, llenarTabla } from './utilidades.js'
+import {
+    accionesFila,
+    botonEliminar,
+    eliminarDeposito,
+    obtenerDepositos,
+    obtenerFuentes,
+    puedeEditar,
+} from './admin.js'
+import { etiquetaEstado, litros, llenarTabla } from './utilidades.js'
 
 const mensaje = document.getElementById('mensaje-depositos')
+
+// Un ciudadano solo consulta los depósitos
+document.querySelector('a[href="deposito-form.html"]').hidden = !puedeEditar()
 
 function porcentajeDe(deposito) {
     const porcentaje = Math.round((deposito.nivel_actual_litros / deposito.capacidad_litros) * 100)
@@ -25,7 +35,14 @@ async function cargar() {
             litros(deposito.nivel_actual_litros),
             porcentajeDe(deposito),
             etiquetaEstado(deposito.estado),
-            accionesFila(`deposito.html?id=${deposito.id}`, `deposito-form.html?id=${deposito.id}`),
+            accionesFila(
+                `deposito.html?id=${deposito.id}`,
+                `deposito-form.html?id=${deposito.id}`,
+                botonEliminar(`¿Eliminar el depósito "${deposito.nombre_deposito}"?`, async () => {
+                    await eliminarDeposito(deposito.id)
+                    await cargar()
+                }),
+            ),
         ]),
         8,
     )
@@ -49,5 +66,5 @@ async function cargar() {
 
 cargar().catch((error) => {
     console.error('Error al cargar los depósitos:', error)
-    mensaje.textContent = 'No se pudieron cargar los depósitos.'
+    mensaje.textContent = error.message
 })
