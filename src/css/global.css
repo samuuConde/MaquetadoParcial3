@@ -364,3 +364,7 @@ h2.seccion {
     cursor: pointer;
     text-decoration: underline;
 }
+
+[hidden] {
+    display: none !important;
+}
